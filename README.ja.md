@@ -15,6 +15,8 @@
 
 `jsdoc/text-escaping` はオプションを選ぶ必要があるためオフにしています。`escapeHTML` と `escapeMarkdown` がともに `false` だと ESLint はすべての JSDoc ブロックを報告します。どちらかを `true` にしてオンにしてください。
 
+`jsdoc/no-unnecessary-type-assertion` は型情報を必要とします。型情報がないと警告を出すだけで何も検査しないため `off` にしています。`typescript-eslint` の型情報を使って検査するファイルでは有効にしてください。
+
 此のパッケージは、Flat Config 専用です。
 
 ## Usage
