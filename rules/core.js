@@ -53,6 +53,7 @@ export default {
     'jsdoc/check-param-names': [
       'error',
       {
+        allowCommentedOutParams: false,
         allowExtraTrailingParamDocs: false,
         badParamNames: false,
         badParamOrder: true,
@@ -63,6 +64,8 @@ export default {
         enableFixer: false,
         extraParams: false,
         disableExtraPropertyReporting: false,
+        disableMissingParamChecks: false,
+        disallowedRootTypes: [],
         useDefaultObjectProperties: false,
       },
     ],
