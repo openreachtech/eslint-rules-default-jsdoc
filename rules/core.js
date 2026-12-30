@@ -218,7 +218,27 @@ export default {
     'jsdoc/match-description': [
       'error',
       {
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         mainDescription: true,
+
+        /*
+         * NOTE: `match` belongs to the object form of `mainDescription`, which would replace `true`
+         * and take the message from inside the object instead of `message` below.
+         * Neither key has a default.
+         */
+        // mainDescription: {
+        //   match: undefined,
+        //   message: undefined,
+        // },
         matchDescription: '^\\n?([A-Z`\\d_][\\s\\S]*[.?!`]\\s*)?$',
         message: 'JSDoc description does not satisfy the regex pattern.',
         nonemptyTags: true,
