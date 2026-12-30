@@ -45,6 +45,7 @@ export default {
           postName: 1,
           postHyphen: 1,
         },
+        disableWrapIndent: false,
         preserveMainDescriptionPostDelimiter: false,
         wrapIndent: '',
       },
