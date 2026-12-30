@@ -1084,6 +1084,7 @@ export default {
         functionOrClassTypeParameterSpacing: ' ',
         genericAndTupleElementSpacing: ' ',
         genericDot: false,
+        ignoreMultilineTuples: false,
         keyValuePostColonSpacing: ' ',
         keyValuePostKeySpacing: '',
         keyValuePostOptionalSpacing: '',
