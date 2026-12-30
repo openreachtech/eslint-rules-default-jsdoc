@@ -782,6 +782,12 @@ export default {
       'error',
       {
         checkGeneratorsOnly: false,
+
+        /*
+         * NOTE: The schema accepts it, but the rule never reads it,
+         * so there is no default.
+         */
+        // contexts: undefined,
         next: false,
       },
     ],
