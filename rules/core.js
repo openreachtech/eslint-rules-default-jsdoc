@@ -166,6 +166,12 @@ export default {
           'FunctionDeclaration',
           'FunctionExpression',
         ],
+
+        /*
+         * NOTE: There is no default, and the rule only reports without it.
+         * Either `'remove'` or `'type'` would make `--fix` rewrite the tag.
+         */
+        // fix: undefined,
       },
     ],
     'jsdoc/imports-as-dependencies': [
