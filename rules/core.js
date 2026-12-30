@@ -11,6 +11,7 @@ export default {
     'jsdoc/check-alignment': [
       'error',
       {
+        ignoreEmptyLines: false,
         innerIndent: 1,
       },
     ],
