@@ -605,6 +605,16 @@ export default {
     'jsdoc/require-param-type': [
       'error',
       {
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         defaultDestructuredRootType: 'object',
         setDefaultDestructuredRootType: false,
       },
