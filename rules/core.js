@@ -732,6 +732,7 @@ export default {
     'jsdoc/require-throws': [
       'error',
       {
+        checkLocalCalls: false,
         exemptedBy: [
           'inheritdoc',
         ],
@@ -740,6 +741,18 @@ export default {
           'FunctionDeclaration',
           'FunctionExpression',
         ],
+        publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
       },
     ],
     'jsdoc/require-throws-description': [
