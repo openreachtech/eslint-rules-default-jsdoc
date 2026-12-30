@@ -21,6 +21,10 @@ One rule needs an option to be chosen: `jsdoc/text-escaping`. With `escapeHTML` 
 `escapeMarkdown` both `false`, ESLint reports every JSDoc block, so it is turned off.
 Turn it on with one of them set to `true`.
 
+`jsdoc/no-unnecessary-type-assertion` needs type information. It only warns and checks
+nothing without it, so it is turned off. Turn it on for files linted with type information
+of `typescript-eslint`.
+
 This package is only for Flat Config.
 
 ## Usage
