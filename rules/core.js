@@ -72,6 +72,7 @@ export default {
     'jsdoc/check-property-names': [
       'error',
       {
+        disallowedRootTypes: [],
         enableFixer: false,
       },
     ],
