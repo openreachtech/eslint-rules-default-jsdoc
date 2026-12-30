@@ -19,6 +19,7 @@ export default {
       'error',
       {
         allowIndentedSections: false,
+        allowNoSpaceAfterAsterisk: false,
         excludeTags: [
           'example',
         ],
