@@ -176,6 +176,11 @@ export default {
     ],
     'jsdoc/imports-as-dependencies': [
       'error',
+      {
+        dependencies: true,
+        devDependencies: true,
+        peerDependencies: false,
+      },
     ],
     'jsdoc/informative-docs': [
       'error',
