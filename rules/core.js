@@ -78,6 +78,9 @@ export default {
     ],
     'jsdoc/check-syntax': [
       'error',
+      {
+        enableFixer: false,
+      },
     ],
     'jsdoc/check-tag-names': [
       'error',
