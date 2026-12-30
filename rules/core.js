@@ -525,18 +525,42 @@ export default {
       {
         autoIncrementBase: 0,
         checkRestProperty: false,
+        checkConstructors: true,
+        checkGetters: false,
+        checkSetters: false,
         checkDestructured: true,
         checkDestructuredRoots: true,
         checkTypesPattern: '/^(?:[oO]bject|[aA]rray|PlainObject|Generic(?:Object|Array))$/',
+
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         enableFixer: true,
         enableRootFixer: true,
         enableRestElementFixer: true,
+
+        /*
+         * NOTE: Omitted, it exempts `inheritDoc`, and `inheritdoc` too outside closure mode.
+         * A written list applies in every mode, which no one value can express.
+         */
+        // exemptedBy: [
+        //   'inheritDoc',
+        //   'inheritdoc',
+        // ],
         ignoreWhenAllParamsMissing: false,
         interfaceExemptsParamsCheck: false,
         unnamedRootBase: [
           'root',
         ],
         useDefaultObjectProperties: false,
+        useObjectTypeForDestructuredRoots: false,
       },
     ],
     'jsdoc/require-param-description': [
