@@ -566,7 +566,29 @@ export default {
     'jsdoc/require-param-description': [
       'error',
       {
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         defaultDestructuredRootDescription: 'The root object',
+        publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
         setDefaultDestructuredRootDescription: false,
       },
     ],
