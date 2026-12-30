@@ -76,6 +76,7 @@ describe('rule coverage', () => {
       { id: 'require-yields-type', expected: 'jsdoc/require-yields-type' },
       { id: 'sort-tags', expected: 'jsdoc/sort-tags' },
       { id: 'tag-lines', expected: 'jsdoc/tag-lines' },
+      { id: 'ts-ban-ts-comment', expected: 'jsdoc/ts-ban-ts-comment' },
       { id: 'ts-method-signature-style', expected: 'jsdoc/ts-method-signature-style' },
       { id: 'ts-no-empty-object-type', expected: 'jsdoc/ts-no-empty-object-type' },
       { id: 'ts-no-unnecessary-template-expression', expected: 'jsdoc/ts-no-unnecessary-template-expression' },
@@ -153,7 +154,7 @@ describe('rule coverage', () => {
         const received = extractUniqueIds({ values: cases })
 
         expect(received)
-          .toHaveLength(74)
+          .toHaveLength(75)
       })
 
       test('with the ids of the option-required cases', () => {
@@ -176,7 +177,7 @@ describe('rule coverage', () => {
         const received = Object.keys(core.rules)
 
         expect(received)
-          .toHaveLength(76)
+          .toHaveLength(77)
       })
     })
   })
