@@ -49,7 +49,6 @@
     "minimatch@>=7": "^11.0.33"
   },
   "allowScripts": {
-    "fsevents": false,
     "unrs-resolver": false,
     "@parcel/watcher": false
   }
