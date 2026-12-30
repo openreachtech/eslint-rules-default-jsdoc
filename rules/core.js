@@ -389,7 +389,11 @@ export default {
       'error',
       'always',
       {
-        tags: {},
+        tags: {
+          always: [],
+          any: [],
+          never: [],
+        },
       },
     ],
     'jsdoc/require-description': [
