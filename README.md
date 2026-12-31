@@ -17,6 +17,10 @@ fewer rules than the plugin itself. Their default options are documented in
 `rules/deprecated.js` and exported as `deprecated`. The two rulesets together cover
 every rule of the plugin.
 
+One rule needs an option to be chosen: `jsdoc/text-escaping`. With `escapeHTML` and
+`escapeMarkdown` both `false`, ESLint reports every JSDoc block, so it is turned off.
+Turn it on with one of them set to `true`.
+
 This package is only for Flat Config.
 
 ## Usage
