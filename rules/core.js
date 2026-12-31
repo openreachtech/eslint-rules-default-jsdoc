@@ -265,7 +265,7 @@ export default {
         noZeroLineText: true,
         // requireSingleLineUnderCount: null,
         /*
-         * The default is null, but the schema accepts a number only.
+         * NOTE: The default is null, but the schema accepts a number only.
          * Therefore, we cannot give the default explicitly here.
          */
         singleLineTags: [
@@ -805,15 +805,18 @@ export default {
         reportIntraTagGroupSpacing: true,
         reportTagGroupSpacing: true,
         tagExceptions: {},
-        // See https://github.com/gajus/eslint-plugin-jsdoc/blob/main/src/defaultTagOrder.js
+
+        /*
+         * NOTE: See https://github.com/gajus/eslint-plugin-jsdoc/blob/main/src/defaultTagOrder.js
+         */
         tagSequence: [
           {
             tags: [
-              // Brief descriptions
+              /* Brief descriptions */
               'summary',
               'typeSummary',
 
-              // Module/file-level
+              /* Module/file-level */
               'module',
               'exports',
               'file',
@@ -821,7 +824,7 @@ export default {
               'overview',
               'import',
 
-              // Identifying (name, type)
+              /* Identifying (name, type) */
               'typedef',
               'interface',
               'record',
@@ -839,7 +842,7 @@ export default {
               'class',
               'constructor',
 
-              // Relationships
+              /* Relationships */
               'modifies',
               'mixes',
               'mixin',
@@ -852,7 +855,7 @@ export default {
               'implements',
               'requires',
 
-              // Long descriptions
+              /* Long descriptions */
               'desc',
               'description',
               'classdesc',
@@ -860,9 +863,9 @@ export default {
               'copyright',
               'license',
 
-              // Simple annotations
+              /* Simple annotations */
 
-              // TypeScript
+              /* TypeScript */
               'internal',
               'overload',
 
@@ -884,7 +887,7 @@ export default {
               'override',
               'hideconstructor',
 
-              // Core function/object info
+              /* Core function/object info */
               'param',
               'arg',
               'argument',
@@ -893,7 +896,7 @@ export default {
               'return',
               'returns',
 
-              // Important behavior details
+              /* Important behavior details */
               'async',
               'generator',
               'default',
@@ -911,10 +914,10 @@ export default {
               'listens',
               'this',
 
-              // TypeScript
+              /* TypeScript */
               'satisfies',
 
-              // Access
+              /* Access */
               'static',
               'private',
               'protected',
@@ -924,13 +927,13 @@ export default {
 
               '-other',
 
-              // Supplementary descriptions
+              /* Supplementary descriptions */
               'see',
               'example',
 
-              // METADATA
+              /* METADATA */
 
-              // Other Closure (undocumented) metadata
+              /* Other Closure (undocumented) metadata */
               'closurePrimitive',
               'customElement',
               'expose',
@@ -941,7 +944,7 @@ export default {
               'owner',
               'wizaction',
 
-              // Other Closure (documented) metadata
+              /* Other Closure (documented) metadata */
               'define',
               'dict',
               'export',
@@ -959,10 +962,10 @@ export default {
               'suppress',
               'unrestricted',
 
-              // @homer0/prettier-plugin-jsdoc metadata
+              /* @homer0/prettier-plugin-jsdoc metadata */
               'category',
 
-              // Non-Closure metadata
+              /* Non-Closure metadata */
               'ignore',
               'author',
               'version',
@@ -984,7 +987,7 @@ export default {
         startLines: 0,
         // startLinesWithNoTags: null,
         /*
-         * The default is null, but the schema accepts a number only.
+         * NOTE: The default is null, but the schema accepts a number only.
          * Therefore, we cannot give the default explicitly here.
          */
         endLines: 0,
@@ -1000,7 +1003,10 @@ export default {
      */
     'jsdoc/text-escaping': [
       'off', // 'error'
-      // Must include either `escapeHTML` or `escapeMarkdown` (or both).
+
+      /*
+       * NOTE: Must include either `escapeHTML` or `escapeMarkdown` (or both).
+       */
       {
         escapeHTML: false,
         escapeMarkdown: false,
