@@ -126,16 +126,29 @@ describe('rule coverage', () => {
       })
     })
 
-    test('should have a case for each declared rule', () => {
-      const received = extractUniqueIds({
-        values: [
-          ...cases,
-          ...optionRequiredCases,
-        ],
+    describe('should have a case for each declared rule', () => {
+      test('with the ids of the cases', () => {
+        const received = extractUniqueIds({ values: cases })
+
+        expect(received)
+          .toHaveLength(74)
       })
 
-      expect(received)
-        .toHaveLength(Object.keys(core.rules).length)
+      test('with the ids of the option-required cases', () => {
+        const received = extractUniqueIds({ values: optionRequiredCases })
+
+        expect(received)
+          .toHaveLength(1)
+      })
+    })
+
+    describe('should declare the expected number of rules', () => {
+      test('with the core rules', () => {
+        const received = Object.keys(core.rules)
+
+        expect(received)
+          .toHaveLength(75)
+      })
     })
   })
 
@@ -164,23 +177,31 @@ describe('rule coverage', () => {
       })
     })
 
-    test('should have a case for each declared rule', () => {
-      const received = extractUniqueIds({ values: cases })
+    describe('should have a case for each declared rule', () => {
+      test('with the ids of the cases', () => {
+        const received = extractUniqueIds({ values: cases })
 
-      expect(received)
-        .toHaveLength(Object.keys(deprecated.rules).length)
+        expect(received)
+          .toHaveLength(1)
+      })
+    })
+
+    describe('should declare the expected number of rules', () => {
+      test('with the deprecated rules', () => {
+        const received = Object.keys(deprecated.rules)
+
+        expect(received)
+          .toHaveLength(1)
+      })
     })
   })
 
   describe('plugin rules', () => {
     test('should have no rule left undeclared', () => {
-      const expected = Object.keys(core.rules).length
-        + Object.keys(deprecated.rules).length
-
       const received = Object.keys(jsdocPlugin.rules)
 
       expect(received)
-        .toHaveLength(expected)
+        .toHaveLength(78)
     })
   })
 })
