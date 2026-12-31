@@ -38,7 +38,7 @@
     "@openreachtech/mentsu-github-actions-inspector": "^0.2.0",
     "@openreachtech/mentsu-npm-audit-gate": "^0.4.0",
     "@types/jest": "^30.0.0",
-    "eslint": "^10.9.1",
+    "eslint": "^10.17.0",
     "jest": "^30.5.2"
   },
   "overrides": {
