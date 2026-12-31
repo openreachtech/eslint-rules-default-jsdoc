@@ -2,7 +2,7 @@ export default {
   rules: {
     'jsdoc/check-examples': [
       /*
-       * Deprecated. The implementation depends on CLIEngine, which was removed
+       * NOTE: Deprecated. The implementation depends on CLIEngine, which was removed
        * in ESLint 8, so the rule reports nothing but a notice for ESLint 8 or
        * later. Use the getJsdocProcessorPlugin processor instead.
        *

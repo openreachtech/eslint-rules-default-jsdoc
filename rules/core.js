@@ -11,6 +11,7 @@ export default {
     'jsdoc/check-alignment': [
       'error',
       {
+        ignoreEmptyLines: false,
         innerIndent: 1,
       },
     ],
@@ -18,6 +19,7 @@ export default {
       'error',
       {
         allowIndentedSections: false,
+        allowNoSpaceAfterAsterisk: false,
         excludeTags: [
           'example',
         ],
@@ -43,6 +45,7 @@ export default {
           postName: 1,
           postHyphen: 1,
         },
+        disableWrapIndent: false,
         preserveMainDescriptionPostDelimiter: false,
         wrapIndent: '',
       },
@@ -50,6 +53,7 @@ export default {
     'jsdoc/check-param-names': [
       'error',
       {
+        allowCommentedOutParams: false,
         allowExtraTrailingParamDocs: false,
         badParamNames: false,
         badParamOrder: true,
@@ -60,17 +64,23 @@ export default {
         enableFixer: false,
         extraParams: false,
         disableExtraPropertyReporting: false,
+        disableMissingParamChecks: false,
+        disallowedRootTypes: [],
         useDefaultObjectProperties: false,
       },
     ],
     'jsdoc/check-property-names': [
       'error',
       {
+        disallowedRootTypes: [],
         enableFixer: false,
       },
     ],
     'jsdoc/check-syntax': [
       'error',
+      {
+        enableFixer: false,
+      },
     ],
     'jsdoc/check-tag-names': [
       'error',
@@ -156,10 +166,21 @@ export default {
           'FunctionDeclaration',
           'FunctionExpression',
         ],
+
+        /*
+         * NOTE: There is no default, and the rule only reports without it.
+         * Either `'remove'` or `'type'` would make `--fix` rewrite the tag.
+         */
+        // fix: undefined,
       },
     ],
     'jsdoc/imports-as-dependencies': [
       'error',
+      {
+        dependencies: true,
+        devDependencies: true,
+        peerDependencies: false,
+      },
     ],
     'jsdoc/informative-docs': [
       'error',
@@ -197,7 +218,27 @@ export default {
     'jsdoc/match-description': [
       'error',
       {
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         mainDescription: true,
+
+        /*
+         * NOTE: `match` belongs to the object form of `mainDescription`, which would replace `true`
+         * and take the message from inside the object instead of `message` below.
+         * Neither key has a default.
+         */
+        // mainDescription: {
+        //   match: undefined,
+        //   message: undefined,
+        // },
         matchDescription: '^\\n?([A-Z`\\d_][\\s\\S]*[.?!`]\\s*)?$',
         message: 'JSDoc description does not satisfy the regex pattern.',
         nonemptyTags: true,
@@ -224,7 +265,7 @@ export default {
         noZeroLineText: true,
         // requireSingleLineUnderCount: null,
         /*
-         * The default is null, but the schema accepts a number only.
+         * NOTE: The default is null, but the schema accepts a number only.
          * Therefore, we cannot give the default explicitly here.
          */
         singleLineTags: [
@@ -304,6 +345,24 @@ export default {
         markVariablesAsUsed: true,
       },
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and only warns without checking anything where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
+    'jsdoc/no-unnecessary-type-assertion': [
+      'off', // 'error'
+      {
+        checkLiteralConstAssertions: false,
+        enableFixer: true,
+        fixTypeChangingCasts: true,
+        preferConstToLiteralTuples: false,
+        treatAnyAsRedundant: false,
+        typesToIgnore: [],
+      },
+    ],
     'jsdoc/normalize-see-links': [
       'error',
       {
@@ -330,7 +389,11 @@ export default {
       'error',
       'always',
       {
-        tags: {},
+        tags: {
+          always: [],
+          any: [],
+          never: [],
+        },
       },
     ],
     'jsdoc/require-description': [
@@ -348,6 +411,18 @@ export default {
         exemptedBy: [
           'inheritdoc',
         ],
+        publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
       },
     ],
     'jsdoc/require-description-complete-sentence': [
@@ -417,6 +492,17 @@ export default {
         fixerMessage: '',
         minLineCount: undefined,
         publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
         require: {
           ArrowFunctionExpression: false,
           ClassDeclaration: false,
@@ -439,24 +525,70 @@ export default {
       {
         autoIncrementBase: 0,
         checkRestProperty: false,
+        checkConstructors: true,
+        checkGetters: false,
+        checkSetters: false,
         checkDestructured: true,
         checkDestructuredRoots: true,
         checkTypesPattern: '/^(?:[oO]bject|[aA]rray|PlainObject|Generic(?:Object|Array))$/',
+
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         enableFixer: true,
         enableRootFixer: true,
         enableRestElementFixer: true,
+
+        /*
+         * NOTE: Omitted, it exempts `inheritDoc`, and `inheritdoc` too outside closure mode.
+         * A written list applies in every mode, which no one value can express.
+         */
+        // exemptedBy: [
+        //   'inheritDoc',
+        //   'inheritdoc',
+        // ],
         ignoreWhenAllParamsMissing: false,
         interfaceExemptsParamsCheck: false,
         unnamedRootBase: [
           'root',
         ],
         useDefaultObjectProperties: false,
+        useObjectTypeForDestructuredRoots: false,
       },
     ],
     'jsdoc/require-param-description': [
       'error',
       {
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         defaultDestructuredRootDescription: 'The root object',
+        publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
         setDefaultDestructuredRootDescription: false,
       },
     ],
@@ -473,6 +605,16 @@ export default {
     'jsdoc/require-param-type': [
       'error',
       {
+        /*
+         * NOTE: Written here, it would override `settings.jsdoc.contexts`,
+         * so it is left to the default.
+         */
+        // contexts: [
+        //   'ArrowFunctionExpression',
+        //   'FunctionDeclaration',
+        //   'FunctionExpression',
+        //   'TSDeclareFunction',
+        // ],
         defaultDestructuredRootType: 'object',
         setDefaultDestructuredRootType: false,
       },
@@ -510,6 +652,17 @@ export default {
         forceRequireReturn: false,
         forceReturnsWithAsync: false,
         publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
         contexts: [
           'ArrowFunctionExpression',
           'FunctionDeclaration',
@@ -534,6 +687,18 @@ export default {
           'FunctionDeclaration',
           'FunctionExpression',
         ],
+        publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
       },
     ],
     'jsdoc/require-returns-type': [
@@ -567,6 +732,7 @@ export default {
     'jsdoc/require-throws': [
       'error',
       {
+        checkLocalCalls: false,
         exemptedBy: [
           'inheritdoc',
         ],
@@ -575,6 +741,18 @@ export default {
           'FunctionDeclaration',
           'FunctionExpression',
         ],
+        publicOnly: false,
+
+        /*
+         * NOTE: These keys belong to the object form of `publicOnly`,
+         * which would replace `false` and limit the rule to exported code.
+         */
+        // publicOnly: {
+        //   ancestorsOnly: false,
+        //   cjs: true,
+        //   esm: true,
+        //   window: false,
+        // },
       },
     ],
     'jsdoc/require-throws-description': [
@@ -604,6 +782,12 @@ export default {
       'error',
       {
         checkGeneratorsOnly: false,
+
+        /*
+         * NOTE: The schema accepts it, but the rule never reads it,
+         * so there is no default.
+         */
+        // contexts: undefined,
         next: false,
       },
     ],
@@ -621,15 +805,18 @@ export default {
         reportIntraTagGroupSpacing: true,
         reportTagGroupSpacing: true,
         tagExceptions: {},
-        // See https://github.com/gajus/eslint-plugin-jsdoc/blob/main/src/defaultTagOrder.js
+
+        /*
+         * NOTE: See https://github.com/gajus/eslint-plugin-jsdoc/blob/main/src/defaultTagOrder.js
+         */
         tagSequence: [
           {
             tags: [
-              // Brief descriptions
+              /* Brief descriptions */
               'summary',
               'typeSummary',
 
-              // Module/file-level
+              /* Module/file-level */
               'module',
               'exports',
               'file',
@@ -637,7 +824,7 @@ export default {
               'overview',
               'import',
 
-              // Identifying (name, type)
+              /* Identifying (name, type) */
               'typedef',
               'interface',
               'record',
@@ -655,7 +842,7 @@ export default {
               'class',
               'constructor',
 
-              // Relationships
+              /* Relationships */
               'modifies',
               'mixes',
               'mixin',
@@ -668,7 +855,7 @@ export default {
               'implements',
               'requires',
 
-              // Long descriptions
+              /* Long descriptions */
               'desc',
               'description',
               'classdesc',
@@ -676,9 +863,9 @@ export default {
               'copyright',
               'license',
 
-              // Simple annotations
+              /* Simple annotations */
 
-              // TypeScript
+              /* TypeScript */
               'internal',
               'overload',
 
@@ -700,7 +887,7 @@ export default {
               'override',
               'hideconstructor',
 
-              // Core function/object info
+              /* Core function/object info */
               'param',
               'arg',
               'argument',
@@ -709,7 +896,7 @@ export default {
               'return',
               'returns',
 
-              // Important behavior details
+              /* Important behavior details */
               'async',
               'generator',
               'default',
@@ -727,10 +914,10 @@ export default {
               'listens',
               'this',
 
-              // TypeScript
+              /* TypeScript */
               'satisfies',
 
-              // Access
+              /* Access */
               'static',
               'private',
               'protected',
@@ -740,13 +927,13 @@ export default {
 
               '-other',
 
-              // Supplementary descriptions
+              /* Supplementary descriptions */
               'see',
               'example',
 
-              // METADATA
+              /* METADATA */
 
-              // Other Closure (undocumented) metadata
+              /* Other Closure (undocumented) metadata */
               'closurePrimitive',
               'customElement',
               'expose',
@@ -757,7 +944,7 @@ export default {
               'owner',
               'wizaction',
 
-              // Other Closure (documented) metadata
+              /* Other Closure (documented) metadata */
               'define',
               'dict',
               'export',
@@ -775,10 +962,10 @@ export default {
               'suppress',
               'unrestricted',
 
-              // @homer0/prettier-plugin-jsdoc metadata
+              /* @homer0/prettier-plugin-jsdoc metadata */
               'category',
 
-              // Non-Closure metadata
+              /* Non-Closure metadata */
               'ignore',
               'author',
               'version',
@@ -800,7 +987,7 @@ export default {
         startLines: 0,
         // startLinesWithNoTags: null,
         /*
-         * The default is null, but the schema accepts a number only.
+         * NOTE: The default is null, but the schema accepts a number only.
          * Therefore, we cannot give the default explicitly here.
          */
         endLines: 0,
@@ -816,10 +1003,55 @@ export default {
      */
     'jsdoc/text-escaping': [
       'off', // 'error'
-      // Must include either `escapeHTML` or `escapeMarkdown` (or both).
+
+      /*
+       * NOTE: Must include either `escapeHTML` or `escapeMarkdown` (or both).
+       */
       {
         escapeHTML: false,
         escapeMarkdown: false,
+      },
+    ],
+    'jsdoc/ts-ban-ts-comment': [
+      'error',
+      {
+        minimumDescriptionLength: 3,
+        'ts-check': false,
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `false` and check the description against it.
+         */
+        // 'ts-check': {
+        //   descriptionFormat: undefined,
+        // },
+        'ts-expect-error': 'allow-with-description',
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `'allow-with-description'` and check the description against it.
+         */
+        // 'ts-expect-error': {
+        //   descriptionFormat: undefined,
+        // },
+        'ts-ignore': true,
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `true` and check the description against it.
+         */
+        // 'ts-ignore': {
+        //   descriptionFormat: undefined,
+        // },
+        'ts-nocheck': true,
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `true` and check the description against it.
+         */
+        // 'ts-nocheck': {
+        //   descriptionFormat: undefined,
+        // },
       },
     ],
     'jsdoc/ts-method-signature-style': [
@@ -858,6 +1090,7 @@ export default {
         functionOrClassTypeParameterSpacing: ' ',
         genericAndTupleElementSpacing: ' ',
         genericDot: false,
+        ignoreMultilineTuples: false,
         keyValuePostColonSpacing: ' ',
         keyValuePostKeySpacing: '',
         keyValuePostOptionalSpacing: '',
