@@ -89,7 +89,14 @@ describe('rule coverage', () => {
     ]
 
     describe('should prefix each id with the plugin namespace', () => {
-      test.each([...cases, ...optionRequiredCases])('id: $id', ({ id, expected }) => {
+      test.each(cases)('id: $id', ({ id, expected }) => {
+        const received = `jsdoc/${id}`
+
+        expect(received)
+          .toBe(expected)
+      })
+
+      test.each(optionRequiredCases)('id: $id', ({ id, expected }) => {
         const received = `jsdoc/${id}`
 
         expect(received)
