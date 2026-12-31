@@ -304,6 +304,24 @@ export default {
         markVariablesAsUsed: true,
       },
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and only warns without checking anything where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
+    'jsdoc/no-unnecessary-type-assertion': [
+      'off', // 'error'
+      {
+        checkLiteralConstAssertions: false,
+        enableFixer: true,
+        fixTypeChangingCasts: true,
+        preferConstToLiteralTuples: false,
+        treatAnyAsRedundant: false,
+        typesToIgnore: [],
+      },
+    ],
     'jsdoc/normalize-see-links': [
       'error',
       {
@@ -820,6 +838,48 @@ export default {
       {
         escapeHTML: false,
         escapeMarkdown: false,
+      },
+    ],
+    'jsdoc/ts-ban-ts-comment': [
+      'error',
+      {
+        minimumDescriptionLength: 3,
+        'ts-check': false,
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `false` and check the description against it.
+         */
+        // 'ts-check': {
+        //   descriptionFormat: undefined,
+        // },
+        'ts-expect-error': 'allow-with-description',
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `'allow-with-description'` and check the description against it.
+         */
+        // 'ts-expect-error': {
+        //   descriptionFormat: undefined,
+        // },
+        'ts-ignore': true,
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `true` and check the description against it.
+         */
+        // 'ts-ignore': {
+        //   descriptionFormat: undefined,
+        // },
+        'ts-nocheck': true,
+
+        /*
+         * NOTE: `descriptionFormat` has no default. It belongs to the object form,
+         * which would replace `true` and check the description against it.
+         */
+        // 'ts-nocheck': {
+        //   descriptionFormat: undefined,
+        // },
       },
     ],
     'jsdoc/ts-method-signature-style': [
