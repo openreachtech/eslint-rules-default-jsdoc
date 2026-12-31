@@ -76,7 +76,6 @@ describe('rule coverage', () => {
       { id: 'require-yields-type', expected: 'jsdoc/require-yields-type' },
       { id: 'sort-tags', expected: 'jsdoc/sort-tags' },
       { id: 'tag-lines', expected: 'jsdoc/tag-lines' },
-      { id: 'text-escaping', expected: 'jsdoc/text-escaping' },
       { id: 'ts-method-signature-style', expected: 'jsdoc/ts-method-signature-style' },
       { id: 'ts-no-empty-object-type', expected: 'jsdoc/ts-no-empty-object-type' },
       { id: 'ts-no-unnecessary-template-expression', expected: 'jsdoc/ts-no-unnecessary-template-expression' },
@@ -85,8 +84,12 @@ describe('rule coverage', () => {
       { id: 'valid-types', expected: 'jsdoc/valid-types' },
     ]
 
+    const optionRequiredCases = [
+      { id: 'text-escaping', expected: 'jsdoc/text-escaping' },
+    ]
+
     describe('should prefix each id with the plugin namespace', () => {
-      test.each(cases)('id: $id', ({ id, expected }) => {
+      test.each([...cases, ...optionRequiredCases])('id: $id', ({ id, expected }) => {
         const received = `jsdoc/${id}`
 
         expect(received)
@@ -105,8 +108,24 @@ describe('rule coverage', () => {
       })
     })
 
+    describe('should declare each rule needing an option as off', () => {
+      test.each(optionRequiredCases)('id: $id', ({ id, expected }) => {
+        expect(jsdocPlugin.rules)
+          .toHaveProperty(id)
+        expect(core.rules)
+          .toHaveProperty(expected, expect.any(Array))
+        expect(core.rules)
+          .toHaveProperty([expected, 0], 'off')
+      })
+    })
+
     test('should have a case for each declared rule', () => {
-      const received = extractUniqueIds({ values: cases })
+      const received = extractUniqueIds({
+        values: [
+          ...cases,
+          ...optionRequiredCases,
+        ],
+      })
 
       expect(received)
         .toHaveLength(Object.keys(core.rules).length)
