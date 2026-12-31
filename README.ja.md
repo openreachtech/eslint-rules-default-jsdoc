@@ -13,6 +13,8 @@
 
 プラグインで deprecated となったルールは、エクスポートされるルールセットに含めません。そのため、ルール数はプラグイン本体より少なくなります。それらのディフォルトオプションは `rules/deprecated.js` に記録し、`deprecated` としてエクスポートします。2 つのルールセットを合わせるとプラグインの全ルールを網羅します。
 
+`jsdoc/text-escaping` はオプションを選ぶ必要があるためオフにしています。`escapeHTML` と `escapeMarkdown` がともに `false` だと ESLint はすべての JSDoc ブロックを報告します。どちらかを `true` にしてオンにしてください。
+
 此のパッケージは、Flat Config 専用です。
 
 ## Usage
