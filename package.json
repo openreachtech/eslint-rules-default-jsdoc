@@ -12,6 +12,7 @@
   "types": "types/index.d.ts",
   "scripts": {
     "audit:actions": "node node_modules/@openreachtech/mentsu-github-actions-inspector/scripts/audit-action-version.js",
+    "audit:lockfile": "folder=$(mktemp -d) && npm install --prefix \"$folder\" --no-save --ignore-scripts --loglevel=error --registry=https://registry.npmjs.org @openreachtech/mentsu-audit-report@0.0.0 && node \"$folder/node_modules/@openreachtech/mentsu-audit-report/scripts/audit-lockfile.js\"",
     "audit:npm": "node node_modules/@openreachtech/mentsu-npm-audit-gate/scripts/npm-audit-gate.js scripts/stopgap-audit/IGNORED_ADVISORIES.js",
     "l": "npm run lint",
     "lint": "eslint .",
@@ -35,20 +36,20 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@openreachtech/mentsu-github-actions-inspector": "^0.1.0",
-    "@openreachtech/mentsu-npm-audit-gate": "^0.1.1",
+    "@openreachtech/mentsu-github-actions-inspector": "^0.2.0",
+    "@openreachtech/mentsu-npm-audit-gate": "^0.4.0",
     "@types/jest": "^30.0.0",
     "eslint": "^10.9.1",
     "eslint-plugin-jest": "^29.16.1",
     "eslint-plugin-openreachtech": "^1.0.1",
-    "jest": "^30.4.2"
+    "jest": "^30.5.2"
   },
   "overrides": {
-    "glob@>=9": "^14.0.2",
-    "minimatch@>=7": "^11.0.1"
+    "glob@>=9": "^14.0.6",
+    "minimatch@>=7": "^11.0.25"
   },
   "allowScripts": {
-    "fsevents": false,
-    "unrs-resolver": false
+    "unrs-resolver": false,
+    "@parcel/watcher": false
   }
 }
