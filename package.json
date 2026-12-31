@@ -39,7 +39,6 @@
     "@openreachtech/mentsu-npm-audit-gate": "^0.4.0",
     "@types/jest": "^30.0.0",
     "eslint": "^10.9.1",
-    "eslint-plugin-jest": "^29.16.1",
     "eslint-plugin-openreachtech": "^1.0.1",
     "jest": "^30.5.2"
   },
