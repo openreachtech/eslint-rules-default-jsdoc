@@ -76,6 +76,7 @@ describe('rule coverage', () => {
       { id: 'require-yields-type', expected: 'jsdoc/require-yields-type' },
       { id: 'sort-tags', expected: 'jsdoc/sort-tags' },
       { id: 'tag-lines', expected: 'jsdoc/tag-lines' },
+      { id: 'ts-ban-ts-comment', expected: 'jsdoc/ts-ban-ts-comment' },
       { id: 'ts-method-signature-style', expected: 'jsdoc/ts-method-signature-style' },
       { id: 'ts-no-empty-object-type', expected: 'jsdoc/ts-no-empty-object-type' },
       { id: 'ts-no-unnecessary-template-expression', expected: 'jsdoc/ts-no-unnecessary-template-expression' },
@@ -88,6 +89,10 @@ describe('rule coverage', () => {
       { id: 'text-escaping', expected: 'jsdoc/text-escaping' },
     ]
 
+    const typeAwareCases = [
+      { id: 'no-unnecessary-type-assertion', expected: 'jsdoc/no-unnecessary-type-assertion' },
+    ]
+
     describe('should prefix each id with the plugin namespace', () => {
       test.each(cases)('id: $id', ({ id, expected }) => {
         const received = `jsdoc/${id}`
@@ -97,6 +102,13 @@ describe('rule coverage', () => {
       })
 
       test.each(optionRequiredCases)('id: $id', ({ id, expected }) => {
+        const received = `jsdoc/${id}`
+
+        expect(received)
+          .toBe(expected)
+      })
+
+      test.each(typeAwareCases)('id: $id', ({ id, expected }) => {
         const received = `jsdoc/${id}`
 
         expect(received)
@@ -126,16 +138,34 @@ describe('rule coverage', () => {
       })
     })
 
+    describe('should declare each type-aware rule of the plugin as off', () => {
+      test.each(typeAwareCases)('id: $id', ({ id, expected }) => {
+        expect(jsdocPlugin.rules)
+          .toHaveProperty(id)
+        expect(core.rules)
+          .toHaveProperty(expected, expect.any(Array))
+        expect(core.rules)
+          .toHaveProperty([expected, 0], 'off')
+      })
+    })
+
     describe('should have a case for each declared rule', () => {
       test('with the ids of the cases', () => {
         const received = extractUniqueIds({ values: cases })
 
         expect(received)
-          .toHaveLength(74)
+          .toHaveLength(75)
       })
 
       test('with the ids of the option-required cases', () => {
         const received = extractUniqueIds({ values: optionRequiredCases })
+
+        expect(received)
+          .toHaveLength(1)
+      })
+
+      test('with the ids of the type-aware cases', () => {
+        const received = extractUniqueIds({ values: typeAwareCases })
 
         expect(received)
           .toHaveLength(1)
@@ -147,7 +177,7 @@ describe('rule coverage', () => {
         const received = Object.keys(core.rules)
 
         expect(received)
-          .toHaveLength(75)
+          .toHaveLength(77)
       })
     })
   })
