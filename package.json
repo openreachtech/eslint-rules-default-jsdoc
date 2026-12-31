@@ -35,7 +35,6 @@
     "eslint-plugin-jsdoc": "^64.2.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@openreachtech/mentsu-github-actions-inspector": "^0.2.0",
     "@openreachtech/mentsu-npm-audit-gate": "^0.4.0",
     "@types/jest": "^30.0.0",
