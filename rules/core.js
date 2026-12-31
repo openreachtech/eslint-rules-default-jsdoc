@@ -808,8 +808,14 @@ export default {
         tags: {},
       },
     ],
+
+    /*
+     * NOTE: Off by default, because the rule needs an option to be chosen.
+     * With escapeHTML: and escapeMarkdown: both false, ESLint reports every JSDoc block.
+     * Turn it on with one of them set to true.
+     */
     'jsdoc/text-escaping': [
-      'error',
+      'off', // 'error'
       // Must include either `escapeHTML` or `escapeMarkdown` (or both).
       {
         escapeHTML: false,
