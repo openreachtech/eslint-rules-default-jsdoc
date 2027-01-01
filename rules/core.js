@@ -137,11 +137,16 @@ export default {
       {
         allowedPrefixes: [
           '@ts-',
+          '@license',
+          '@license-end',
           'istanbul ',
           'c8 ',
           'v8 ',
           'eslint',
           'prettier-',
+          'global ',
+          'globals ',
+          'exported ',
         ],
         contexts: [],
         contextsAfter: [],
