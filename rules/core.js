@@ -1,10 +1,21 @@
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 
+/**
+ * NOTE: check-examples is taken out of the preset,
+ * because the rule is exported by rules/deprecated.js instead.
+ */
+const {
+  'jsdoc/check-examples': checkExamplesRule,
+  ...presetRules
+} = jsdocPlugin.configs['flat/all-error'].rules
+
 export default {
   plugins: {
     jsdoc: jsdocPlugin,
   },
   rules: {
+    ...presetRules,
+
     'jsdoc/check-access': [
       'error',
     ],
@@ -126,11 +137,16 @@ export default {
       {
         allowedPrefixes: [
           '@ts-',
+          '@license',
+          '@license-end',
           'istanbul ',
           'c8 ',
           'v8 ',
           'eslint',
           'prettier-',
+          'global ',
+          'globals ',
+          'exported ',
         ],
         contexts: [],
         contextsAfter: [],
@@ -333,6 +349,9 @@ export default {
           'ArrowFunctionExpression',
           'FunctionDeclaration',
           'FunctionExpression',
+          'TSDeclareFunction',
+          'TSMethodSignature',
+          'ClassDeclaration',
         ],
       },
     ],
@@ -477,14 +496,7 @@ export default {
         checkConstructors: true,
         checkGetters: true,
         checkSetters: true,
-        contexts: [
-          'ArrowFunctionExpression',
-          'ClassDeclaration',
-          'ClassExpression',
-          'FunctionDeclaration',
-          'FunctionExpression',
-          'MethodDefinition',
-        ],
+        contexts: [],
         enableFixer: true,
         exemptEmptyConstructors: true,
         exemptEmptyFunctions: false,
@@ -825,10 +837,11 @@ export default {
               'import',
 
               /* Identifying (name, type) */
+              'template',
+              'typeParam',
               'typedef',
               'interface',
               'record',
-              'template',
               'name',
               'kind',
               'type',
