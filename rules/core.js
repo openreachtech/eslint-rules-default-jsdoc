@@ -1,10 +1,21 @@
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 
+/**
+ * NOTE: check-examples is taken out of the preset,
+ * because the rule is exported by rules/deprecated.js instead.
+ */
+const {
+  'jsdoc/check-examples': checkExamplesRule,
+  ...presetRules
+} = jsdocPlugin.configs['flat/all-error'].rules
+
 export default {
   plugins: {
     jsdoc: jsdocPlugin,
   },
   rules: {
+    ...presetRules,
+
     'jsdoc/check-access': [
       'error',
     ],
