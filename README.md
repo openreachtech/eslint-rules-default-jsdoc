@@ -1,13 +1,13 @@
 # eslint-rules-default-jsdoc
 
+This package provides all rules of the ESLint JSDoc plugin with their default options.
+
 ## Language
 
 * [English](./README.md)
 * [日本語](./README.ja.md)
 
 ## Overview
-
-This package provides ESLint JSDoc plugin rules with default options.
 
 If this package is used as a base ruleset in another ESLint config repository, all rules
 are enabled by default. You must explicitly turn off each rule that you want to disable.
@@ -27,11 +27,9 @@ of `typescript-eslint`.
 
 This package is only for Flat Config.
 
-## Usage
+## Installation
 
-### Installing
-
-Install this package alongside ESLint v10 or greater:
+Requires ESLint v10 or later.
 
 ```sh
 npm install --save-dev \
@@ -39,49 +37,13 @@ npm install --save-dev \
   @openreachtech/eslint-rules-default-jsdoc
 ```
 
+It is an ES module (`"type": "module"`); import it with ESM `import` syntax.
+
+## Usage
+
 ### Configuring
 
-In your `eslint.config.js` file, import `@openreachtech/eslint-rules-default-jsdoc` and include the all rules to use it:
-
-```js
-// eslint.config.js
-import jsdocPlugin from '@openreachtech/eslint-rules-default-jsdoc'
-
-export default [
-  {
-    ...jsdocPlugin,
-
-    rules: {
-      ...jsdocPlugin.rules,
-
-      'jsdoc/no-multi-asterisks': [
-        'error',
-        {
-          allowWhitespace: true, // false
-          preventAtEnd: true,
-          preventAtMiddleLines: true,
-        },
-      ],
-      'jsdoc/tag-lines': [
-        'error',
-        'never',
-        {
-          count: 1,
-          maxBlockLines: null,
-          startLines: 1, // 0
-          endLines: 0,
-          applyToEndTag: true,
-          tags: {},
-        },
-      ],
-    },
-  },
-]
-```
-
-## Track of Changes with Line Comments
-
-When overwriting default values ​​in each ESLint Config package, we recommend leaving the default values ​​as line comments.
+In your `eslint.config.js` file, import `@openreachtech/eslint-rules-default-jsdoc`, spread the ruleset and override the rules to change.
 
 ```js
 // eslint.config.js
@@ -119,28 +81,36 @@ export default [
 ]
 ```
 
-## License
+### Track of Changes with Line Comments
 
-This project is released under the Apache License 2.0.
+When overwriting default values in each ESLint Config package, we recommend leaving the default values as line comments, as marked with `✅` in the example above.
 
-See → [LICENSE](./LICENSE)
+## Contribution
 
-## Contributing
-
-We welcome bug reports, feature requests, and ruleset contributions.
+Bug reports, feature requests, and ruleset contributions are welcome.
 
 Please feel free to contact us through GitHub Issues or Pull Requests.
 
 We strive to meet user expectations and your contributions are highly appreciated!
 
 ```sh
-% git clone https://github.com/openreachtech/eslint-rules-default-jsdoc.git
-% cd eslint-rules-default-jsdoc
-% npm install
-% npm run lint
-% npm test
+git clone https://github.com/openreachtech/eslint-rules-default-jsdoc.git
+cd eslint-rules-default-jsdoc
+npm install
+npm run lint
+npm test
 ```
 
-## Authors
+## License
 
-* [Open Reach Tech Inc.](https://openreach.tech)
+This project is released under the Apache License 2.0.
+
+For more details, please see [in the LICENSE file](./LICENSE).
+
+## Developer
+
+[Open Reach Tech Inc.](https://openreach.tech)
+
+## Copyright
+
+© 2024 Open Reach Tech Inc.
