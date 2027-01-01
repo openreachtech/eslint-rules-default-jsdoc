@@ -837,10 +837,11 @@ export default {
               'import',
 
               /* Identifying (name, type) */
+              'template',
+              'typeParam',
               'typedef',
               'interface',
               'record',
-              'template',
               'name',
               'kind',
               'type',
